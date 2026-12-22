@@ -1,0 +1,20 @@
+[18:32:26] Raw IPv4 carrier bound to 127.0.0.1 (AF_INET, SOCK_RAW, proto=253, IP_HDRINCL=0)
+[18:32:26] [TRANSPORT_START] local_id=100 peer_ip=None peer_id=None session=None timeout=1.00s max_retries=4
+[18:32:28] IPv4 Evidence: ver=4 ihl=5 (20B) proto=253 ttl=128 total_len=119 127.0.0.1 -> 127.0.0.1 | seg_len=99B
+  IPv4 Header (20B) : 45 00 00 77 47 a8 00 00 80 fd f3 df 7f 00 00 01 7f 00 00 01
+  Segment @+20 (first 32B): 01 01 00 c8 00 64 00 4b 00 0d a5 ce 00 00 00 01 00 00 00 00 32 c0 29 b3 7b 22 70 72 6f 74 6f 22
+[18:32:28] [SESSION_ATTACH] peer=127.0.0.1 peer_id=200 session=894414 (first seq=1)
+[18:32:28] [RECV_DATA] seq=1 len=75B -> accepted & delivered, sending ACK=1
+[18:32:28] [APP_RECV] HELLO from Alice (role=client, state=HANDSHAKE)
+[18:32:28] [SEND_DATA] seq=1 len=76B -> 127.0.0.1 (dst=200, sess=894414) [attempt 1/5]
+[18:32:28] [RECV_ACK] ack=1 matched -> send complete
+[18:32:28] [APP_SEND] HELLO reply delivered (seq=1) -> ACTIVE
+[18:32:42] [SEND_DATA] seq=2 len=93B -> 127.0.0.1 (dst=200, sess=894414) [attempt 1/5]
+[18:32:42] [RECV_ACK] ack=2 matched -> send complete
+[18:32:42] [APP_SEND] CHAT #1 delivered (seq=2)
+[18:32:49] [RECV_DATA] seq=2 len=92B -> accepted & delivered, sending ACK=2
+[18:32:49] [APP_RECV] CHAT #1 from Alice: 'Test 1 from Client side'
+[18:33:21] [RECV_DATA] seq=3 len=92B -> accepted & delivered, sending ACK=3
+[18:33:21] [APP_RECV] CHAT #2 from Alice: 'Test 2 from Client side'
+[18:33:31] [RECV_DATA] seq=4 len=77B -> accepted & delivered, sending ACK=4
+[18:33:31] [APP_RECV] BYE from Alice (reason='client closed chat') -> CLOSED
