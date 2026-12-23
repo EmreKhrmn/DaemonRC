@@ -1,0 +1,24 @@
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Editor settings
+.vscode/
+.idea/
+
+# Runtime scratch logs & captures
+logs/
+
+# OS & temporary Office files
+Thumbs.db
+.DS_Store
+~$*.docx
+
+# Local submission archive
+*.zip
