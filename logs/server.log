@@ -18,3 +18,43 @@
 [18:33:21] [APP_RECV] CHAT #2 from Alice: 'Test 2 from Client side'
 [18:33:31] [RECV_DATA] seq=4 len=77B -> accepted & delivered, sending ACK=4
 [18:33:31] [APP_RECV] BYE from Alice (reason='client closed chat') -> CLOSED
+[14:46:10] Raw IPv4 carrier bound to 127.0.0.1 (AF_INET, SOCK_RAW, proto=253, IP_HDRINCL=0)
+[14:46:10] [TRANSPORT_START] local_id=100 peer_ip=None peer_id=None session=None timeout=1.00s max_retries=4
+[14:46:15] IPv4 Evidence: ver=4 ihl=5 (20B) proto=253 ttl=128 total_len=118 127.0.0.1 -> 127.0.0.1 | seg_len=98B
+  IPv4 Header (20B) : 45 00 00 76 ab a8 00 00 80 fd 8f e0 7f 00 00 01 7f 00 00 01
+  Segment @+20 (first 32B): 01 01 00 c8 00 64 00 4a 00 0c d9 91 00 00 00 01 00 00 00 00 ee 0d a9 63 7b 22 70 72 6f 74 6f 22
+[14:46:15] [SESSION_ATTACH] peer=127.0.0.1 peer_id=200 session=842129 (first seq=1)
+[14:46:15] [RECV_DATA] seq=1 len=74B -> accepted & delivered, sending ACK=1
+[14:46:15] [APP_RECV] HELLO from Emre (role=client, state=HANDSHAKE)
+[14:46:15] [SEND_DATA] seq=1 len=76B -> 127.0.0.1 (dst=200, sess=842129) [attempt 1/5]
+[14:46:15] [RECV_ACK] ack=1 matched -> send complete
+[14:46:15] [APP_SEND] HELLO reply delivered (seq=1) -> ACTIVE
+[14:47:11] [RECV_DATA] seq=2 len=104B -> accepted & delivered, sending ACK=2
+[14:47:11] [APP_RECV] CHAT #1 from Emre: 'Hello Server! Testing raw IPv4 chat!'
+[14:47:28] [RECV_DATA] seq=3 len=103B -> accepted & delivered, sending ACK=3
+[14:47:28] [APP_RECV] CHAT #2 from Emre: 'This is the second message in order'
+[14:47:59] [SEND_DATA] seq=2 len=109B -> 127.0.0.1 (dst=200, sess=842129) [attempt 1/5]
+[14:47:59] [RECV_ACK] ack=2 matched -> send complete
+[14:47:59] [APP_SEND] CHAT #1 delivered (seq=2)
+[14:48:33] [SEND_DATA] seq=3 len=114B -> 127.0.0.1 (dst=200, sess=842129) [attempt 1/5]
+[14:48:33] [RECV_ACK] ack=3 matched -> send complete
+[14:48:33] [APP_SEND] CHAT #2 delivered (seq=3)
+[14:52:57] [FAULT_ARMED] Server will DROP the next outgoing ACK
+[14:54:47] [FAULT_CLEARED] All server fault hooks cleared
+[14:55:35] [RECV_DATA] seq=4 len=97B -> accepted & delivered, sending ACK=4
+[14:55:35] [APP_RECV] CHAT #3 from Emre: 'Testing dropped DATA recovery'
+[14:56:01] [FAULT_ARMED] Server will DROP the next outgoing ACK
+[14:56:16] [RECV_DATA] seq=5 len=97B -> accepted & delivered, sending ACK=5
+[14:56:16] FAULT[DROP_ACK]: dropped outgoing ACK ack=5
+[14:56:16] [APP_RECV] CHAT #4 from Emre: 'Testing dropped ACK duplicate'
+[14:56:17] [DUP_DATA] seq=5 (expected 6) -> duplicate suppressed, re-sending ACK=5
+[14:56:41] [BAD_PACKET] from 127.0.0.1 rejected (CHECKSUM_MISMATCH): CRC-32 mismatch: got 0x337d7406, expected 0x1e7f9b8b
+[14:56:42] [RECV_DATA] seq=6 len=102B -> accepted & delivered, sending ACK=6
+[14:56:42] [APP_RECV] CHAT #5 from Emre: 'Testing CRC-32 corruption recovery'
+[14:57:01] [RECV_DATA] seq=7 len=29B -> accepted & delivered, sending ACK=7
+[14:57:01] [APP_ERROR] Malformed incoming payload (INVALID_JSON): Malformed JSON payload: Expecting value
+[14:57:01] [SEND_DATA] seq=4 len=123B -> 127.0.0.1 (dst=200, sess=842129) [attempt 1/5]
+[14:57:01] [RECV_ACK] ack=4 matched -> send complete
+[14:57:01] [APP_SEND] ERROR [INVALID_JSON] delivered (seq=4)
+[15:06:48] [RECV_DATA] seq=8 len=76B -> accepted & delivered, sending ACK=8
+[15:06:48] [APP_RECV] BYE from Emre (reason='client closed chat') -> CLOSED

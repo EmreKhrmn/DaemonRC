@@ -1,218 +1,218 @@
-DaemonRC Reproducible Test Run - 2026-12-23 01:02:03
+DaemonRC Reproducible Test Run - 2026-12-23 14:27:34
 ========================================================================
-[01:02:03] [SCENARIO] === Scenario 1: Normal Bidirectional Exchange (HELLO, CHAT, BYE) ===
-[01:02:03] [SRV-RAW] Raw IPv4 carrier bound to 127.0.0.1 (AF_INET, SOCK_RAW, proto=253, IP_HDRINCL=0)
-[01:02:03] [CLI-RAW] Raw IPv4 carrier bound to 127.0.0.1 (AF_INET, SOCK_RAW, proto=253, IP_HDRINCL=0)
-[01:02:03] [SRV-TX] [TRANSPORT_START] local_id=100 peer_ip=None peer_id=None session=None timeout=0.45s max_retries=3
-[01:02:03] [CLI-TX] [TRANSPORT_START] local_id=200 peer_ip=127.0.0.1 peer_id=100 session=4101 timeout=0.45s max_retries=3
-[01:02:03] [CLI-TX] [SEND_DATA] seq=1 len=76B -> 127.0.0.1 (dst=100, sess=4101) [attempt 1/4]
-[01:02:03] [CLI-RAW] IPv4 Evidence: ver=4 ihl=5 (20B) proto=253 ttl=128 total_len=120 127.0.0.1 -> 127.0.0.1 | seg_len=100B
-  IPv4 Header (20B) : 45 00 00 78 29 e0 00 00 80 fd 11 a7 7f 00 00 01 7f 00 00 01
-  Segment @+20 (first 32B): 01 01 00 c8 00 64 00 4c 00 00 10 05 00 00 00 01 00 00 00 00 dd 0b 5f 85 7b 22 70 72 6f 74 6f 22
-[01:02:03] [SRV-RAW] IPv4 Evidence: ver=4 ihl=5 (20B) proto=253 ttl=128 total_len=120 127.0.0.1 -> 127.0.0.1 | seg_len=100B
-  IPv4 Header (20B) : 45 00 00 78 29 e0 00 00 80 fd 11 a7 7f 00 00 01 7f 00 00 01
-  Segment @+20 (first 32B): 01 01 00 c8 00 64 00 4c 00 00 10 05 00 00 00 01 00 00 00 00 dd 0b 5f 85 7b 22 70 72 6f 74 6f 22
-[01:02:03] [SRV-TX] [SESSION_ATTACH] peer=127.0.0.1 peer_id=200 session=4101 (first seq=1)
-[01:02:03] [SRV-TX] [RECV_DATA] seq=1 len=76B -> accepted & delivered, sending ACK=1
-[01:02:03] [SRV-APP] RECV HELLO from Client (state=HANDSHAKE)
-[01:02:03] [SRV-TX] [SEND_DATA] seq=1 len=76B -> 127.0.0.1 (dst=200, sess=4101) [attempt 1/4]
-[01:02:03] [CLI-TX] [RECV_ACK] ack=1 matched -> send complete
-[01:02:03] [CLI-APP] SENT HELLO (seq=1, state=HANDSHAKE)
-[01:02:03] [CLI-TX] [RECV_DATA] seq=1 len=76B -> accepted & delivered, sending ACK=1
-[01:02:03] [CLI-APP] RECV HELLO from Server (state=ACTIVE)
-[01:02:03] [CLI-TX] [SEND_DATA] seq=2 len=105B -> 127.0.0.1 (dst=100, sess=4101) [attempt 1/4]
-[01:02:03] [SRV-TX] [RECV_ACK] ack=1 matched -> send complete
-[01:02:03] [SRV-APP] SENT HELLO (seq=1, state=ACTIVE)
-[01:02:03] [SRV-TX] [RECV_DATA] seq=2 len=105B -> accepted & delivered, sending ACK=2
-[01:02:03] [SRV-APP] DISPLAY CHAT #1 | Client: Hi Server, message 1 over raw IPv4!
-[01:02:03] [CLI-TX] [RECV_ACK] ack=2 matched -> send complete
-[01:02:03] [CLI-APP] SENT CHAT #1 (seq=2): Hi Server, message 1 over raw IPv4!
-[01:02:03] [CLI-TX] [SEND_DATA] seq=3 len=96B -> 127.0.0.1 (dst=100, sess=4101) [attempt 1/4]
-[01:02:03] [SRV-TX] [RECV_DATA] seq=3 len=96B -> accepted & delivered, sending ACK=3
-[01:02:03] [SRV-APP] DISPLAY CHAT #2 | Client: Message 2 right behind it.
-[01:02:03] [CLI-TX] [RECV_ACK] ack=3 matched -> send complete
-[01:02:03] [CLI-APP] SENT CHAT #2 (seq=3): Message 2 right behind it.
-[01:02:03] [SRV-TX] [SEND_DATA] seq=2 len=112B -> 127.0.0.1 (dst=200, sess=4101) [attempt 1/4]
-[01:02:03] [CLI-TX] [RECV_DATA] seq=2 len=112B -> accepted & delivered, sending ACK=2
-[01:02:03] [CLI-APP] DISPLAY CHAT #1 | Server: Hello Client, loud and clear on proto 253.
-[01:02:03] [SRV-TX] [RECV_ACK] ack=2 matched -> send complete
-[01:02:03] [SRV-APP] SENT CHAT #1 (seq=2): Hello Client, loud and clear on proto 253.
-[01:02:03] [SRV-TX] [SEND_DATA] seq=3 len=90B -> 127.0.0.1 (dst=200, sess=4101) [attempt 1/4]
-[01:02:03] [CLI-TX] [RECV_DATA] seq=3 len=90B -> accepted & delivered, sending ACK=3
-[01:02:03] [CLI-APP] DISPLAY CHAT #2 | Server: Reply 2 from Server.
-[01:02:03] [SRV-TX] [RECV_ACK] ack=3 matched -> send complete
-[01:02:03] [SRV-APP] SENT CHAT #2 (seq=3): Reply 2 from Server.
-[01:02:03] [CLI-TX] [SEND_DATA] seq=4 len=73B -> 127.0.0.1 (dst=100, sess=4101) [attempt 1/4]
-[01:02:03] [SRV-TX] [RECV_DATA] seq=4 len=73B -> accepted & delivered, sending ACK=4
-[01:02:03] [SRV-APP] RECV BYE from Client (normal finish) -> CLOSED
-[01:02:03] [CLI-TX] [RECV_ACK] ack=4 matched -> send complete
-[01:02:03] [CLI-APP] SENT BYE (seq=4, reason=normal finish)
-[01:02:03] [PASS] Scenario 1 PASSED: HELLO, ordered bidirectional CHATs, and BYE verified.
-[01:02:03] [SCENARIO] === Scenario 2: Drop One DATA Packet (Timeout & Retransmit) ===
-[01:02:03] [SRV-RAW] Raw IPv4 carrier bound to 127.0.0.1 (AF_INET, SOCK_RAW, proto=253, IP_HDRINCL=0)
-[01:02:03] [CLI-RAW] Raw IPv4 carrier bound to 127.0.0.1 (AF_INET, SOCK_RAW, proto=253, IP_HDRINCL=0)
-[01:02:03] [SRV-TX] [TRANSPORT_START] local_id=100 peer_ip=None peer_id=None session=None timeout=0.45s max_retries=3
-[01:02:03] [CLI-TX] [TRANSPORT_START] local_id=200 peer_ip=127.0.0.1 peer_id=100 session=4102 timeout=0.45s max_retries=3
-[01:02:03] [CLI-TX] [SEND_DATA] seq=1 len=76B -> 127.0.0.1 (dst=100, sess=4102) [attempt 1/4]
-[01:02:03] [CLI-RAW] IPv4 Evidence: ver=4 ihl=5 (20B) proto=253 ttl=128 total_len=120 127.0.0.1 -> 127.0.0.1 | seg_len=100B
-  IPv4 Header (20B) : 45 00 00 78 29 f6 00 00 80 fd 11 91 7f 00 00 01 7f 00 00 01
-  Segment @+20 (first 32B): 01 01 00 c8 00 64 00 4c 00 00 10 06 00 00 00 01 00 00 00 00 71 4f e9 1d 7b 22 70 72 6f 74 6f 22
-[01:02:03] [SRV-RAW] IPv4 Evidence: ver=4 ihl=5 (20B) proto=253 ttl=128 total_len=120 127.0.0.1 -> 127.0.0.1 | seg_len=100B
-  IPv4 Header (20B) : 45 00 00 78 29 f6 00 00 80 fd 11 91 7f 00 00 01 7f 00 00 01
-  Segment @+20 (first 32B): 01 01 00 c8 00 64 00 4c 00 00 10 06 00 00 00 01 00 00 00 00 71 4f e9 1d 7b 22 70 72 6f 74 6f 22
-[01:02:03] [SRV-TX] [SESSION_ATTACH] peer=127.0.0.1 peer_id=200 session=4102 (first seq=1)
-[01:02:03] [SRV-TX] [RECV_DATA] seq=1 len=76B -> accepted & delivered, sending ACK=1
-[01:02:03] [SRV-APP] RECV HELLO from Client (state=HANDSHAKE)
-[01:02:03] [SRV-TX] [SEND_DATA] seq=1 len=76B -> 127.0.0.1 (dst=200, sess=4102) [attempt 1/4]
-[01:02:03] [CLI-TX] [RECV_ACK] ack=1 matched -> send complete
-[01:02:03] [CLI-APP] SENT HELLO (seq=1, state=HANDSHAKE)
-[01:02:03] [CLI-TX] [RECV_DATA] seq=1 len=76B -> accepted & delivered, sending ACK=1
-[01:02:03] [CLI-APP] RECV HELLO from Server (state=ACTIVE)
-[01:02:03] [CLI-TX] [SEND_DATA] seq=2 len=108B -> 127.0.0.1 (dst=100, sess=4102) [attempt 1/4]
-[01:02:03] [CLI-RAW] FAULT[DROP_DATA]: dropped outgoing DATA seq=2
-[01:02:03] [SRV-TX] [RECV_ACK] ack=1 matched -> send complete
-[01:02:03] [SRV-APP] SENT HELLO (seq=1, state=ACTIVE)
-[01:02:04] [CLI-TX] [TIMEOUT] seq=2 no valid ACK within 0.45s
-[01:02:04] [CLI-TX] [RETRANSMIT] seq=2 len=108B -> 127.0.0.1 [retry 1/3]
-[01:02:04] [SRV-TX] [RECV_DATA] seq=2 len=108B -> accepted & delivered, sending ACK=2
-[01:02:04] [SRV-APP] DISPLAY CHAT #1 | Client: Recovering after 1 dropped DATA packet
-[01:02:04] [CLI-TX] [RECV_ACK] ack=2 matched -> send complete
-[01:02:04] [CLI-APP] SENT CHAT #1 (seq=2): Recovering after 1 dropped DATA packet
-[01:02:04] [CLI-TX] [SEND_DATA] seq=3 len=74B -> 127.0.0.1 (dst=100, sess=4102) [attempt 1/4]
-[01:02:04] [SRV-TX] [RECV_DATA] seq=3 len=74B -> accepted & delivered, sending ACK=3
-[01:02:04] [SRV-APP] RECV BYE from Client (done drop-data) -> CLOSED
-[01:02:04] [CLI-TX] [RECV_ACK] ack=3 matched -> send complete
-[01:02:04] [CLI-APP] SENT BYE (seq=3, reason=done drop-data)
-[01:02:04] [PASS] Scenario 2 PASSED: Sender retransmitted after timeout; receiver displayed 1 message.
-[01:02:04] [SCENARIO] === Scenario 3: Drop One ACK / Duplicate DATA Suppression ===
-[01:02:04] [SRV-RAW] Raw IPv4 carrier bound to 127.0.0.1 (AF_INET, SOCK_RAW, proto=253, IP_HDRINCL=0)
-[01:02:04] [CLI-RAW] Raw IPv4 carrier bound to 127.0.0.1 (AF_INET, SOCK_RAW, proto=253, IP_HDRINCL=0)
-[01:02:04] [SRV-TX] [TRANSPORT_START] local_id=100 peer_ip=None peer_id=None session=None timeout=0.45s max_retries=3
-[01:02:04] [CLI-TX] [TRANSPORT_START] local_id=200 peer_ip=127.0.0.1 peer_id=100 session=4103 timeout=0.45s max_retries=3
-[01:02:04] [CLI-TX] [SEND_DATA] seq=1 len=76B -> 127.0.0.1 (dst=100, sess=4103) [attempt 1/4]
-[01:02:04] [CLI-RAW] IPv4 Evidence: ver=4 ihl=5 (20B) proto=253 ttl=128 total_len=120 127.0.0.1 -> 127.0.0.1 | seg_len=100B
-  IPv4 Header (20B) : 45 00 00 78 2a 16 00 00 80 fd 11 71 7f 00 00 01 7f 00 00 01
-  Segment @+20 (first 32B): 01 01 00 c8 00 64 00 4c 00 00 10 07 00 00 00 01 00 00 00 00 35 e1 f8 de 7b 22 70 72 6f 74 6f 22
-[01:02:04] [SRV-RAW] IPv4 Evidence: ver=4 ihl=5 (20B) proto=253 ttl=128 total_len=120 127.0.0.1 -> 127.0.0.1 | seg_len=100B
-  IPv4 Header (20B) : 45 00 00 78 2a 16 00 00 80 fd 11 71 7f 00 00 01 7f 00 00 01
-  Segment @+20 (first 32B): 01 01 00 c8 00 64 00 4c 00 00 10 07 00 00 00 01 00 00 00 00 35 e1 f8 de 7b 22 70 72 6f 74 6f 22
-[01:02:04] [SRV-TX] [SESSION_ATTACH] peer=127.0.0.1 peer_id=200 session=4103 (first seq=1)
-[01:02:04] [SRV-TX] [RECV_DATA] seq=1 len=76B -> accepted & delivered, sending ACK=1
-[01:02:04] [SRV-APP] RECV HELLO from Client (state=HANDSHAKE)
-[01:02:04] [SRV-TX] [SEND_DATA] seq=1 len=76B -> 127.0.0.1 (dst=200, sess=4103) [attempt 1/4]
-[01:02:04] [CLI-TX] [RECV_ACK] ack=1 matched -> send complete
-[01:02:04] [CLI-APP] SENT HELLO (seq=1, state=HANDSHAKE)
-[01:02:04] [CLI-TX] [RECV_DATA] seq=1 len=76B -> accepted & delivered, sending ACK=1
-[01:02:04] [CLI-APP] RECV HELLO from Server (state=ACTIVE)
-[01:02:04] [CLI-TX] [SEND_DATA] seq=2 len=107B -> 127.0.0.1 (dst=100, sess=4103) [attempt 1/4]
-[01:02:04] [SRV-TX] [RECV_ACK] ack=1 matched -> send complete
-[01:02:04] [SRV-APP] SENT HELLO (seq=1, state=ACTIVE)
-[01:02:04] [SRV-TX] [RECV_DATA] seq=2 len=107B -> accepted & delivered, sending ACK=2
-[01:02:04] [SRV-RAW] FAULT[DROP_ACK]: dropped outgoing ACK ack=2
-[01:02:04] [SRV-APP] DISPLAY CHAT #1 | Client: ACK dropped -> must display once only
-[01:02:04] [CLI-TX] [TIMEOUT] seq=2 no valid ACK within 0.45s
-[01:02:04] [CLI-TX] [RETRANSMIT] seq=2 len=107B -> 127.0.0.1 [retry 1/3]
-[01:02:04] [SRV-TX] [DUP_DATA] seq=2 (expected 3) -> duplicate suppressed, re-sending ACK=2
-[01:02:04] [CLI-TX] [RECV_ACK] ack=2 matched -> send complete
-[01:02:04] [CLI-APP] SENT CHAT #1 (seq=2): ACK dropped -> must display once only
-[01:02:05] [CLI-TX] [SEND_DATA] seq=3 len=73B -> 127.0.0.1 (dst=100, sess=4103) [attempt 1/4]
-[01:02:05] [SRV-TX] [RECV_DATA] seq=3 len=73B -> accepted & delivered, sending ACK=3
-[01:02:05] [SRV-APP] RECV BYE from Client (done drop-ack) -> CLOSED
-[01:02:05] [CLI-TX] [RECV_ACK] ack=3 matched -> send complete
-[01:02:05] [CLI-APP] SENT BYE (seq=3, reason=done drop-ack)
-[01:02:05] [PASS] Scenario 3 PASSED: Duplicate DATA re-ACKed cleanlüy and displayed only once.
-[01:02:05] [SCENARIO] === Scenario 4A: Corrupt One DATA Packet (CRC-32 Rejection + Recovery) ===
-[01:02:05] [SRV-RAW] Raw IPv4 carrier bound to 127.0.0.1 (AF_INET, SOCK_RAW, proto=253, IP_HDRINCL=0)
-[01:02:05] [CLI-RAW] Raw IPv4 carrier bound to 127.0.0.1 (AF_INET, SOCK_RAW, proto=253, IP_HDRINCL=0)
-[01:02:05] [SRV-TX] [TRANSPORT_START] local_id=100 peer_ip=None peer_id=None session=None timeout=0.45s max_retries=3
-[01:02:05] [CLI-TX] [TRANSPORT_START] local_id=200 peer_ip=127.0.0.1 peer_id=100 session=4104 timeout=0.45s max_retries=3
-[01:02:05] [CLI-TX] [SEND_DATA] seq=1 len=76B -> 127.0.0.1 (dst=100, sess=4104) [attempt 1/4]
-[01:02:05] [CLI-RAW] IPv4 Evidence: ver=4 ihl=5 (20B) proto=253 ttl=128 total_len=120 127.0.0.1 -> 127.0.0.1 | seg_len=100B
-  IPv4 Header (20B) : 45 00 00 78 2a 3b 00 00 80 fd 11 4c 7f 00 00 01 7f 00 00 01
-  Segment @+20 (first 32B): 01 01 00 c8 00 64 00 4c 00 00 10 08 00 00 00 01 00 00 00 00 c2 82 55 a6 7b 22 70 72 6f 74 6f 22
-[01:02:05] [SRV-RAW] IPv4 Evidence: ver=4 ihl=5 (20B) proto=253 ttl=128 total_len=120 127.0.0.1 -> 127.0.0.1 | seg_len=100B
-  IPv4 Header (20B) : 45 00 00 78 2a 3b 00 00 80 fd 11 4c 7f 00 00 01 7f 00 00 01
-  Segment @+20 (first 32B): 01 01 00 c8 00 64 00 4c 00 00 10 08 00 00 00 01 00 00 00 00 c2 82 55 a6 7b 22 70 72 6f 74 6f 22
-[01:02:05] [SRV-TX] [SESSION_ATTACH] peer=127.0.0.1 peer_id=200 session=4104 (first seq=1)
-[01:02:05] [SRV-TX] [RECV_DATA] seq=1 len=76B -> accepted & delivered, sending ACK=1
-[01:02:05] [SRV-APP] RECV HELLO from Client (state=HANDSHAKE)
-[01:02:05] [SRV-TX] [SEND_DATA] seq=1 len=76B -> 127.0.0.1 (dst=200, sess=4104) [attempt 1/4]
-[01:02:05] [CLI-TX] [RECV_ACK] ack=1 matched -> send complete
-[01:02:05] [CLI-APP] SENT HELLO (seq=1, state=HANDSHAKE)
-[01:02:05] [CLI-TX] [RECV_DATA] seq=1 len=76B -> accepted & delivered, sending ACK=1
-[01:02:05] [CLI-APP] RECV HELLO from Server (state=ACTIVE)
-[01:02:05] [CLI-TX] [SEND_DATA] seq=2 len=109B -> 127.0.0.1 (dst=100, sess=4104) [attempt 1/4]
-[01:02:05] [CLI-RAW] FAULT[CORRUPT_DATA]: flipped last byte of outgoing DATA seq=2
-[01:02:05] [SRV-TX] [RECV_ACK] ack=1 matched -> send complete
-[01:02:05] [SRV-APP] SENT HELLO (seq=1, state=ACTIVE)
-[01:02:05] [SRV-TX] [BAD_PACKET] from 127.0.0.1 rejected (CHECKSUM_MISMATCH): CRC-32 mismatch: got 0x250f14b0, expected 0x080dfb3d
-[01:02:05] [CLI-TX] [TIMEOUT] seq=2 no valid ACK within 0.45s
-[01:02:05] [CLI-TX] [RETRANSMIT] seq=2 len=109B -> 127.0.0.1 [retry 1/3]
-[01:02:05] [SRV-TX] [RECV_DATA] seq=2 len=109B -> accepted & delivered, sending ACK=2
-[01:02:05] [CLI-TX] [RECV_ACK] ack=2 matched -> send complete
-[01:02:05] [SRV-APP] DISPLAY CHAT #1 | Client: Survived a corrupted packet via CRC-32!
-[01:02:05] [CLI-APP] SENT CHAT #1 (seq=2): Survived a corrupted packet via CRC-32!
-[01:02:05] [PASS] Scenario 4A PASSED: Corrupted packet failed CRC-32; retransmission succeeded.
-[01:02:05] [SCENARIO] === Scenario 4B: Persistent Loss (Retry Exhaustion Reports Failure) ===
-[01:02:05] [CLI-TX] [SEND_DATA] seq=3 len=109B -> 127.0.0.1 (dst=100, sess=4104) [attempt 1/4]
-[01:02:05] [CLI-RAW] FAULT[DROP_ALL_DATA]: dropped outgoing DATA seq=3
-[01:02:06] [CLI-TX] [TIMEOUT] seq=3 no valid ACK within 0.45s
-[01:02:06] [CLI-TX] [RETRANSMIT] seq=3 len=109B -> 127.0.0.1 [retry 1/3]
-[01:02:06] [CLI-RAW] FAULT[DROP_ALL_DATA]: dropped outgoing DATA seq=3
-[01:02:06] [CLI-TX] [TIMEOUT] seq=3 no valid ACK within 0.45s
-[01:02:06] [CLI-TX] [RETRANSMIT] seq=3 len=109B -> 127.0.0.1 [retry 2/3]
-[01:02:06] [CLI-RAW] FAULT[DROP_ALL_DATA]: dropped outgoing DATA seq=3
-[01:02:07] [CLI-TX] [TIMEOUT] seq=3 no valid ACK within 0.45s
-[01:02:07] [CLI-TX] [RETRANSMIT] seq=3 len=109B -> 127.0.0.1 [retry 3/3]
-[01:02:07] [CLI-RAW] FAULT[DROP_ALL_DATA]: dropped outgoing DATA seq=3
-[01:02:07] [CLI-TX] [TIMEOUT] seq=3 no valid ACK within 0.45s
-[01:02:07] [CLI-TX] [SEND_FAILED] Delivery failed for seq=3 after 3 retries (4 attempts)
-[01:02:07] [CLI-APP] Expected send failure reported: RETRY_EXHAUSTED - Delivery failed for seq=3 after 3 retries (4 attempts)
-[01:02:07] [PASS] Scenario 4B PASSED: Persistent loss exhausted retries and reported failure.
-[01:02:07] [SCENARIO] === Scenario 5: Malformed Application JSON (Server Sends ERROR & Stays Up) ===
-[01:02:07] [SRV-RAW] Raw IPv4 carrier bound to 127.0.0.1 (AF_INET, SOCK_RAW, proto=253, IP_HDRINCL=0)
-[01:02:07] [CLI-RAW] Raw IPv4 carrier bound to 127.0.0.1 (AF_INET, SOCK_RAW, proto=253, IP_HDRINCL=0)
-[01:02:07] [SRV-TX] [TRANSPORT_START] local_id=100 peer_ip=None peer_id=None session=None timeout=0.45s max_retries=3
-[01:02:07] [CLI-TX] [TRANSPORT_START] local_id=200 peer_ip=127.0.0.1 peer_id=100 session=4105 timeout=0.45s max_retries=3
-[01:02:07] [CLI-TX] [SEND_DATA] seq=1 len=76B -> 127.0.0.1 (dst=100, sess=4105) [attempt 1/4]
-[01:02:07] [CLI-RAW] IPv4 Evidence: ver=4 ihl=5 (20B) proto=253 ttl=128 total_len=120 127.0.0.1 -> 127.0.0.1 | seg_len=100B
-  IPv4 Header (20B) : 45 00 00 78 2a 9a 00 00 80 fd 10 ed 7f 00 00 01 7f 00 00 01
-  Segment @+20 (first 32B): 01 01 00 c8 00 64 00 4c 00 00 10 09 00 00 00 01 00 00 00 00 72 82 a8 e9 7b 22 70 72 6f 74 6f 22
-[01:02:07] [SRV-RAW] IPv4 Evidence: ver=4 ihl=5 (20B) proto=253 ttl=128 total_len=120 127.0.0.1 -> 127.0.0.1 | seg_len=100B
-  IPv4 Header (20B) : 45 00 00 78 2a 9a 00 00 80 fd 10 ed 7f 00 00 01 7f 00 00 01
-  Segment @+20 (first 32B): 01 01 00 c8 00 64 00 4c 00 00 10 09 00 00 00 01 00 00 00 00 72 82 a8 e9 7b 22 70 72 6f 74 6f 22
-[01:02:07] [SRV-TX] [SESSION_ATTACH] peer=127.0.0.1 peer_id=200 session=4105 (first seq=1)
-[01:02:07] [SRV-TX] [RECV_DATA] seq=1 len=76B -> accepted & delivered, sending ACK=1
-[01:02:07] [SRV-APP] RECV HELLO from Client (state=HANDSHAKE)
-[01:02:07] [SRV-TX] [SEND_DATA] seq=1 len=76B -> 127.0.0.1 (dst=200, sess=4105) [attempt 1/4]
-[01:02:07] [CLI-TX] [RECV_ACK] ack=1 matched -> send complete
-[01:02:07] [CLI-APP] SENT HELLO (seq=1, state=HANDSHAKE)
-[01:02:07] [CLI-TX] [RECV_DATA] seq=1 len=76B -> accepted & delivered, sending ACK=1
-[01:02:07] [CLI-APP] RECV HELLO from Server (state=ACTIVE)
-[01:02:07] [CLI-TX] [SEND_DATA] seq=2 len=29B -> 127.0.0.1 (dst=100, sess=4105) [attempt 1/4]
-[01:02:07] [SRV-TX] [RECV_ACK] ack=1 matched -> send complete
-[01:02:07] [SRV-APP] SENT HELLO (seq=1, state=ACTIVE)
-[01:02:07] [SRV-TX] [RECV_DATA] seq=2 len=29B -> accepted & delivered, sending ACK=2
-[01:02:07] [CLI-TX] [RECV_ACK] ack=2 matched -> send complete
-[01:02:07] [SRV-APP] Malformed app payload (INVALID_JSON): Malformed JSON payload: Expecting value
-[01:02:07] [SRV-TX] [SEND_DATA] seq=2 len=123B -> 127.0.0.1 (dst=200, sess=4105) [attempt 1/4]
-[01:02:07] [CLI-TX] [RECV_DATA] seq=2 len=123B -> accepted & delivered, sending ACK=2
-[01:02:07] [CLI-APP] RECV ERROR [INVALID_JSON]: Malformed JSON payload: Expecting value
-[01:02:07] [CLI-TX] [SEND_DATA] seq=3 len=104B -> 127.0.0.1 (dst=100, sess=4105) [attempt 1/4]
-[01:02:07] [SRV-TX] [RECV_ACK] ack=2 matched -> send complete
-[01:02:07] [SRV-APP] SENT ERROR [INVALID_JSON] (seq=2)
-[01:02:07] [SRV-TX] [RECV_DATA] seq=3 len=104B -> accepted & delivered, sending ACK=3
-[01:02:07] [SRV-APP] DISPLAY CHAT #1 | Client: Server still alive after bad JSON!
-[01:02:07] [CLI-TX] [RECV_ACK] ack=3 matched -> send complete
-[01:02:07] [CLI-APP] SENT CHAT #1 (seq=3): Server still alive after bad JSON!
-[01:02:07] [CLI-TX] [SEND_DATA] seq=4 len=76B -> 127.0.0.1 (dst=100, sess=4105) [attempt 1/4]
-[01:02:07] [SRV-TX] [RECV_DATA] seq=4 len=76B -> accepted & delivered, sending ACK=4
-[01:02:07] [SRV-APP] RECV BYE from Client (done error-check) -> CLOSED
-[01:02:07] [CLI-TX] [RECV_ACK] ack=4 matched -> send complete
-[01:02:07] [CLI-APP] SENT BYE (seq=4, reason=done error-check)
-[01:02:07] [PASS] Scenario 5 PASSED: Server returned ERROR(INVALID_JSON) and kept running.
-[01:02:08] [SUMMARY] ====================================================================
-[01:02:08] [SUMMARY] ALL 5 SCENARIOS PASSED (Normal, Drop DATA, Drop ACK, Corrupt+Exhaust, Bad JSON)
-[01:02:08] [SUMMARY] Saved full text log : logs/test_scenarios.log
-[01:02:08] [SUMMARY] Saved IPv4 pcap     : logs/test_scenarios.pcap (50 raw IPv4 proto-253 packets)
-[01:02:08] [SUMMARY] ====================================================================
+[14:27:34] [SCENARIO] === Scenario 1: Normal Bidirectional Exchange (HELLO, CHAT, BYE) ===
+[14:27:34] [SRV-RAW] Raw IPv4 carrier bound to 127.0.0.1 (AF_INET, SOCK_RAW, proto=253, IP_HDRINCL=0)
+[14:27:34] [CLI-RAW] Raw IPv4 carrier bound to 127.0.0.1 (AF_INET, SOCK_RAW, proto=253, IP_HDRINCL=0)
+[14:27:34] [SRV-TX] [TRANSPORT_START] local_id=100 peer_ip=None peer_id=None session=None timeout=0.45s max_retries=3
+[14:27:34] [CLI-TX] [TRANSPORT_START] local_id=200 peer_ip=127.0.0.1 peer_id=100 session=4101 timeout=0.45s max_retries=3
+[14:27:34] [CLI-TX] [SEND_DATA] seq=1 len=76B -> 127.0.0.1 (dst=100, sess=4101) [attempt 1/4]
+[14:27:34] [CLI-RAW] IPv4 Evidence: ver=4 ihl=5 (20B) proto=253 ttl=128 total_len=120 127.0.0.1 -> 127.0.0.1 | seg_len=100B
+  IPv4 Header (20B) : 45 00 00 78 b9 29 00 00 80 fd 82 5d 7f 00 00 01 7f 00 00 01
+  Segment @+20 (first 32B): 01 01 00 c8 00 64 00 4c 00 00 10 05 00 00 00 01 00 00 00 00 4c a1 e1 21 7b 22 70 72 6f 74 6f 22
+[14:27:34] [SRV-RAW] IPv4 Evidence: ver=4 ihl=5 (20B) proto=253 ttl=128 total_len=120 127.0.0.1 -> 127.0.0.1 | seg_len=100B
+  IPv4 Header (20B) : 45 00 00 78 b9 29 00 00 80 fd 82 5d 7f 00 00 01 7f 00 00 01
+  Segment @+20 (first 32B): 01 01 00 c8 00 64 00 4c 00 00 10 05 00 00 00 01 00 00 00 00 4c a1 e1 21 7b 22 70 72 6f 74 6f 22
+[14:27:34] [SRV-TX] [SESSION_ATTACH] peer=127.0.0.1 peer_id=200 session=4101 (first seq=1)
+[14:27:34] [SRV-TX] [RECV_DATA] seq=1 len=76B -> accepted & delivered, sending ACK=1
+[14:27:34] [SRV-APP] RECV HELLO from Client (state=HANDSHAKE)
+[14:27:34] [SRV-TX] [SEND_DATA] seq=1 len=76B -> 127.0.0.1 (dst=200, sess=4101) [attempt 1/4]
+[14:27:34] [CLI-TX] [RECV_ACK] ack=1 matched -> send complete
+[14:27:34] [CLI-APP] SENT HELLO (seq=1, state=HANDSHAKE)
+[14:27:34] [CLI-TX] [RECV_DATA] seq=1 len=76B -> accepted & delivered, sending ACK=1
+[14:27:34] [CLI-APP] RECV HELLO from Server (state=ACTIVE)
+[14:27:34] [CLI-TX] [SEND_DATA] seq=2 len=105B -> 127.0.0.1 (dst=100, sess=4101) [attempt 1/4]
+[14:27:34] [SRV-TX] [RECV_ACK] ack=1 matched -> send complete
+[14:27:34] [SRV-APP] SENT HELLO (seq=1, state=ACTIVE)
+[14:27:34] [SRV-TX] [RECV_DATA] seq=2 len=105B -> accepted & delivered, sending ACK=2
+[14:27:34] [SRV-APP] DISPLAY CHAT #1 | Client: Hi Server, message 1 over raw IPv4!
+[14:27:34] [CLI-TX] [RECV_ACK] ack=2 matched -> send complete
+[14:27:34] [CLI-APP] SENT CHAT #1 (seq=2): Hi Server, message 1 over raw IPv4!
+[14:27:34] [CLI-TX] [SEND_DATA] seq=3 len=96B -> 127.0.0.1 (dst=100, sess=4101) [attempt 1/4]
+[14:27:34] [SRV-TX] [RECV_DATA] seq=3 len=96B -> accepted & delivered, sending ACK=3
+[14:27:34] [SRV-APP] DISPLAY CHAT #2 | Client: Message 2 right behind it.
+[14:27:34] [CLI-TX] [RECV_ACK] ack=3 matched -> send complete
+[14:27:34] [CLI-APP] SENT CHAT #2 (seq=3): Message 2 right behind it.
+[14:27:34] [SRV-TX] [SEND_DATA] seq=2 len=112B -> 127.0.0.1 (dst=200, sess=4101) [attempt 1/4]
+[14:27:34] [CLI-TX] [RECV_DATA] seq=2 len=112B -> accepted & delivered, sending ACK=2
+[14:27:34] [CLI-APP] DISPLAY CHAT #1 | Server: Hello Client, loud and clear on proto 253.
+[14:27:34] [SRV-TX] [RECV_ACK] ack=2 matched -> send complete
+[14:27:34] [SRV-APP] SENT CHAT #1 (seq=2): Hello Client, loud and clear on proto 253.
+[14:27:34] [SRV-TX] [SEND_DATA] seq=3 len=90B -> 127.0.0.1 (dst=200, sess=4101) [attempt 1/4]
+[14:27:34] [CLI-TX] [RECV_DATA] seq=3 len=90B -> accepted & delivered, sending ACK=3
+[14:27:34] [CLI-APP] DISPLAY CHAT #2 | Server: Reply 2 from Server.
+[14:27:34] [SRV-TX] [RECV_ACK] ack=3 matched -> send complete
+[14:27:34] [SRV-APP] SENT CHAT #2 (seq=3): Reply 2 from Server.
+[14:27:34] [CLI-TX] [SEND_DATA] seq=4 len=73B -> 127.0.0.1 (dst=100, sess=4101) [attempt 1/4]
+[14:27:34] [SRV-TX] [RECV_DATA] seq=4 len=73B -> accepted & delivered, sending ACK=4
+[14:27:34] [SRV-APP] RECV BYE from Client (normal finish) -> CLOSED
+[14:27:34] [CLI-TX] [RECV_ACK] ack=4 matched -> send complete
+[14:27:34] [CLI-APP] SENT BYE (seq=4, reason=normal finish)
+[14:27:34] [PASS] Scenario 1 PASSED: HELLO, ordered bidirectional CHATs, and BYE verified.
+[14:27:34] [SCENARIO] === Scenario 2: Drop One DATA Packet (Timeout & Retransmit) ===
+[14:27:34] [SRV-RAW] Raw IPv4 carrier bound to 127.0.0.1 (AF_INET, SOCK_RAW, proto=253, IP_HDRINCL=0)
+[14:27:34] [CLI-RAW] Raw IPv4 carrier bound to 127.0.0.1 (AF_INET, SOCK_RAW, proto=253, IP_HDRINCL=0)
+[14:27:34] [SRV-TX] [TRANSPORT_START] local_id=100 peer_ip=None peer_id=None session=None timeout=0.45s max_retries=3
+[14:27:34] [CLI-TX] [TRANSPORT_START] local_id=200 peer_ip=127.0.0.1 peer_id=100 session=4102 timeout=0.45s max_retries=3
+[14:27:34] [CLI-TX] [SEND_DATA] seq=1 len=76B -> 127.0.0.1 (dst=100, sess=4102) [attempt 1/4]
+[14:27:34] [CLI-RAW] IPv4 Evidence: ver=4 ihl=5 (20B) proto=253 ttl=128 total_len=120 127.0.0.1 -> 127.0.0.1 | seg_len=100B
+  IPv4 Header (20B) : 45 00 00 78 b9 41 00 00 80 fd 82 45 7f 00 00 01 7f 00 00 01
+  Segment @+20 (first 32B): 01 01 00 c8 00 64 00 4c 00 00 10 06 00 00 00 01 00 00 00 00 e0 e5 57 b9 7b 22 70 72 6f 74 6f 22
+[14:27:34] [SRV-RAW] IPv4 Evidence: ver=4 ihl=5 (20B) proto=253 ttl=128 total_len=120 127.0.0.1 -> 127.0.0.1 | seg_len=100B
+  IPv4 Header (20B) : 45 00 00 78 b9 41 00 00 80 fd 82 45 7f 00 00 01 7f 00 00 01
+  Segment @+20 (first 32B): 01 01 00 c8 00 64 00 4c 00 00 10 06 00 00 00 01 00 00 00 00 e0 e5 57 b9 7b 22 70 72 6f 74 6f 22
+[14:27:34] [SRV-TX] [SESSION_ATTACH] peer=127.0.0.1 peer_id=200 session=4102 (first seq=1)
+[14:27:34] [SRV-TX] [RECV_DATA] seq=1 len=76B -> accepted & delivered, sending ACK=1
+[14:27:34] [CLI-TX] [RECV_ACK] ack=1 matched -> send complete
+[14:27:34] [CLI-APP] SENT HELLO (seq=1, state=HANDSHAKE)
+[14:27:34] [SRV-APP] RECV HELLO from Client (state=HANDSHAKE)
+[14:27:34] [SRV-TX] [SEND_DATA] seq=1 len=76B -> 127.0.0.1 (dst=200, sess=4102) [attempt 1/4]
+[14:27:34] [CLI-TX] [RECV_DATA] seq=1 len=76B -> accepted & delivered, sending ACK=1
+[14:27:34] [CLI-APP] RECV HELLO from Server (state=ACTIVE)
+[14:27:34] [CLI-TX] [SEND_DATA] seq=2 len=108B -> 127.0.0.1 (dst=100, sess=4102) [attempt 1/4]
+[14:27:34] [CLI-RAW] FAULT[DROP_DATA]: dropped outgoing DATA seq=2
+[14:27:34] [SRV-TX] [RECV_ACK] ack=1 matched -> send complete
+[14:27:34] [SRV-APP] SENT HELLO (seq=1, state=ACTIVE)
+[14:27:35] [CLI-TX] [TIMEOUT] seq=2 no valid ACK within 0.45s
+[14:27:35] [CLI-TX] [RETRANSMIT] seq=2 len=108B -> 127.0.0.1 [retry 1/3]
+[14:27:35] [SRV-TX] [RECV_DATA] seq=2 len=108B -> accepted & delivered, sending ACK=2
+[14:27:35] [SRV-APP] DISPLAY CHAT #1 | Client: Recovering after 1 dropped DATA packet
+[14:27:35] [CLI-TX] [RECV_ACK] ack=2 matched -> send complete
+[14:27:35] [CLI-APP] SENT CHAT #1 (seq=2): Recovering after 1 dropped DATA packet
+[14:27:35] [CLI-TX] [SEND_DATA] seq=3 len=74B -> 127.0.0.1 (dst=100, sess=4102) [attempt 1/4]
+[14:27:35] [SRV-TX] [RECV_DATA] seq=3 len=74B -> accepted & delivered, sending ACK=3
+[14:27:35] [SRV-APP] RECV BYE from Client (done drop-data) -> CLOSED
+[14:27:35] [CLI-TX] [RECV_ACK] ack=3 matched -> send complete
+[14:27:35] [CLI-APP] SENT BYE (seq=3, reason=done drop-data)
+[14:27:35] [PASS] Scenario 2 PASSED: Sender retransmitted after timeout; receiver displayed 1 message.
+[14:27:35] [SCENARIO] === Scenario 3: Drop One ACK / Duplicate DATA Suppression ===
+[14:27:35] [SRV-RAW] Raw IPv4 carrier bound to 127.0.0.1 (AF_INET, SOCK_RAW, proto=253, IP_HDRINCL=0)
+[14:27:35] [CLI-RAW] Raw IPv4 carrier bound to 127.0.0.1 (AF_INET, SOCK_RAW, proto=253, IP_HDRINCL=0)
+[14:27:35] [SRV-TX] [TRANSPORT_START] local_id=100 peer_ip=None peer_id=None session=None timeout=0.45s max_retries=3
+[14:27:35] [CLI-TX] [TRANSPORT_START] local_id=200 peer_ip=127.0.0.1 peer_id=100 session=4103 timeout=0.45s max_retries=3
+[14:27:35] [CLI-TX] [SEND_DATA] seq=1 len=76B -> 127.0.0.1 (dst=100, sess=4103) [attempt 1/4]
+[14:27:35] [CLI-RAW] IPv4 Evidence: ver=4 ihl=5 (20B) proto=253 ttl=128 total_len=120 127.0.0.1 -> 127.0.0.1 | seg_len=100B
+  IPv4 Header (20B) : 45 00 00 78 b9 63 00 00 80 fd 82 23 7f 00 00 01 7f 00 00 01
+  Segment @+20 (first 32B): 01 01 00 c8 00 64 00 4c 00 00 10 07 00 00 00 01 00 00 00 00 03 7f f1 72 7b 22 70 72 6f 74 6f 22
+[14:27:35] [SRV-RAW] IPv4 Evidence: ver=4 ihl=5 (20B) proto=253 ttl=128 total_len=120 127.0.0.1 -> 127.0.0.1 | seg_len=100B
+  IPv4 Header (20B) : 45 00 00 78 b9 63 00 00 80 fd 82 23 7f 00 00 01 7f 00 00 01
+  Segment @+20 (first 32B): 01 01 00 c8 00 64 00 4c 00 00 10 07 00 00 00 01 00 00 00 00 03 7f f1 72 7b 22 70 72 6f 74 6f 22
+[14:27:35] [SRV-TX] [SESSION_ATTACH] peer=127.0.0.1 peer_id=200 session=4103 (first seq=1)
+[14:27:35] [SRV-TX] [RECV_DATA] seq=1 len=76B -> accepted & delivered, sending ACK=1
+[14:27:35] [SRV-APP] RECV HELLO from Client (state=HANDSHAKE)
+[14:27:35] [SRV-TX] [SEND_DATA] seq=1 len=76B -> 127.0.0.1 (dst=200, sess=4103) [attempt 1/4]
+[14:27:35] [CLI-TX] [RECV_ACK] ack=1 matched -> send complete
+[14:27:35] [CLI-APP] SENT HELLO (seq=1, state=HANDSHAKE)
+[14:27:35] [CLI-TX] [RECV_DATA] seq=1 len=76B -> accepted & delivered, sending ACK=1
+[14:27:35] [CLI-APP] RECV HELLO from Server (state=ACTIVE)
+[14:27:35] [CLI-TX] [SEND_DATA] seq=2 len=107B -> 127.0.0.1 (dst=100, sess=4103) [attempt 1/4]
+[14:27:35] [SRV-TX] [RECV_ACK] ack=1 matched -> send complete
+[14:27:35] [SRV-APP] SENT HELLO (seq=1, state=ACTIVE)
+[14:27:35] [SRV-TX] [RECV_DATA] seq=2 len=107B -> accepted & delivered, sending ACK=2
+[14:27:35] [SRV-RAW] FAULT[DROP_ACK]: dropped outgoing ACK ack=2
+[14:27:35] [SRV-APP] DISPLAY CHAT #1 | Client: ACK dropped -> must display once only
+[14:27:36] [CLI-TX] [TIMEOUT] seq=2 no valid ACK within 0.45s
+[14:27:36] [CLI-TX] [RETRANSMIT] seq=2 len=107B -> 127.0.0.1 [retry 1/3]
+[14:27:36] [SRV-TX] [DUP_DATA] seq=2 (expected 3) -> duplicate suppressed, re-sending ACK=2
+[14:27:36] [CLI-TX] [RECV_ACK] ack=2 matched -> send complete
+[14:27:36] [CLI-APP] SENT CHAT #1 (seq=2): ACK dropped -> must display once only
+[14:27:36] [CLI-TX] [SEND_DATA] seq=3 len=73B -> 127.0.0.1 (dst=100, sess=4103) [attempt 1/4]
+[14:27:36] [SRV-TX] [RECV_DATA] seq=3 len=73B -> accepted & delivered, sending ACK=3
+[14:27:36] [SRV-APP] RECV BYE from Client (done drop-ack) -> CLOSED
+[14:27:36] [CLI-TX] [RECV_ACK] ack=3 matched -> send complete
+[14:27:36] [CLI-APP] SENT BYE (seq=3, reason=done drop-ack)
+[14:27:36] [PASS] Scenario 3 PASSED: Duplicate DATA re-ACKed cleanlüy and displayed only once.
+[14:27:36] [SCENARIO] === Scenario 4A: Corrupt One DATA Packet (CRC-32 Rejection + Recovery) ===
+[14:27:36] [SRV-RAW] Raw IPv4 carrier bound to 127.0.0.1 (AF_INET, SOCK_RAW, proto=253, IP_HDRINCL=0)
+[14:27:36] [CLI-RAW] Raw IPv4 carrier bound to 127.0.0.1 (AF_INET, SOCK_RAW, proto=253, IP_HDRINCL=0)
+[14:27:36] [SRV-TX] [TRANSPORT_START] local_id=100 peer_ip=None peer_id=None session=None timeout=0.45s max_retries=3
+[14:27:36] [CLI-TX] [TRANSPORT_START] local_id=200 peer_ip=127.0.0.1 peer_id=100 session=4104 timeout=0.45s max_retries=3
+[14:27:36] [CLI-TX] [SEND_DATA] seq=1 len=76B -> 127.0.0.1 (dst=100, sess=4104) [attempt 1/4]
+[14:27:36] [CLI-RAW] IPv4 Evidence: ver=4 ihl=5 (20B) proto=253 ttl=128 total_len=120 127.0.0.1 -> 127.0.0.1 | seg_len=100B
+  IPv4 Header (20B) : 45 00 00 78 b9 8a 00 00 80 fd 81 fc 7f 00 00 01 7f 00 00 01
+  Segment @+20 (first 32B): 01 01 00 c8 00 64 00 4c 00 00 10 08 00 00 00 01 00 00 00 00 20 20 cc cd 7b 22 70 72 6f 74 6f 22
+[14:27:36] [SRV-RAW] IPv4 Evidence: ver=4 ihl=5 (20B) proto=253 ttl=128 total_len=120 127.0.0.1 -> 127.0.0.1 | seg_len=100B
+  IPv4 Header (20B) : 45 00 00 78 b9 8a 00 00 80 fd 81 fc 7f 00 00 01 7f 00 00 01
+  Segment @+20 (first 32B): 01 01 00 c8 00 64 00 4c 00 00 10 08 00 00 00 01 00 00 00 00 20 20 cc cd 7b 22 70 72 6f 74 6f 22
+[14:27:36] [SRV-TX] [SESSION_ATTACH] peer=127.0.0.1 peer_id=200 session=4104 (first seq=1)
+[14:27:36] [SRV-TX] [RECV_DATA] seq=1 len=76B -> accepted & delivered, sending ACK=1
+[14:27:36] [SRV-APP] RECV HELLO from Client (state=HANDSHAKE)
+[14:27:36] [SRV-TX] [SEND_DATA] seq=1 len=76B -> 127.0.0.1 (dst=200, sess=4104) [attempt 1/4]
+[14:27:36] [CLI-TX] [RECV_ACK] ack=1 matched -> send complete
+[14:27:36] [CLI-APP] SENT HELLO (seq=1, state=HANDSHAKE)
+[14:27:36] [CLI-TX] [RECV_DATA] seq=1 len=76B -> accepted & delivered, sending ACK=1
+[14:27:36] [CLI-APP] RECV HELLO from Server (state=ACTIVE)
+[14:27:36] [CLI-TX] [SEND_DATA] seq=2 len=109B -> 127.0.0.1 (dst=100, sess=4104) [attempt 1/4]
+[14:27:36] [CLI-RAW] FAULT[CORRUPT_DATA]: flipped last byte of outgoing DATA seq=2
+[14:27:36] [SRV-TX] [RECV_ACK] ack=1 matched -> send complete
+[14:27:36] [SRV-APP] SENT HELLO (seq=1, state=ACTIVE)
+[14:27:36] [SRV-TX] [BAD_PACKET] from 127.0.0.1 rejected (CHECKSUM_MISMATCH): CRC-32 mismatch: got 0x3fec6b79, expected 0x12ee84f4
+[14:27:36] [CLI-TX] [TIMEOUT] seq=2 no valid ACK within 0.45s
+[14:27:36] [CLI-TX] [RETRANSMIT] seq=2 len=109B -> 127.0.0.1 [retry 1/3]
+[14:27:36] [SRV-TX] [RECV_DATA] seq=2 len=109B -> accepted & delivered, sending ACK=2
+[14:27:36] [SRV-APP] DISPLAY CHAT #1 | Client: Survived a corrupted packet via CRC-32!
+[14:27:36] [CLI-TX] [RECV_ACK] ack=2 matched -> send complete
+[14:27:36] [CLI-APP] SENT CHAT #1 (seq=2): Survived a corrupted packet via CRC-32!
+[14:27:36] [PASS] Scenario 4A PASSED: Corrupted packet failed CRC-32; retransmission succeeded.
+[14:27:36] [SCENARIO] === Scenario 4B: Persistent Loss (Retry Exhaustion Reports Failure) ===
+[14:27:36] [CLI-TX] [SEND_DATA] seq=3 len=109B -> 127.0.0.1 (dst=100, sess=4104) [attempt 1/4]
+[14:27:36] [CLI-RAW] FAULT[DROP_ALL_DATA]: dropped outgoing DATA seq=3
+[14:27:37] [CLI-TX] [TIMEOUT] seq=3 no valid ACK within 0.45s
+[14:27:37] [CLI-TX] [RETRANSMIT] seq=3 len=109B -> 127.0.0.1 [retry 1/3]
+[14:27:37] [CLI-RAW] FAULT[DROP_ALL_DATA]: dropped outgoing DATA seq=3
+[14:27:37] [CLI-TX] [TIMEOUT] seq=3 no valid ACK within 0.45s
+[14:27:37] [CLI-TX] [RETRANSMIT] seq=3 len=109B -> 127.0.0.1 [retry 2/3]
+[14:27:37] [CLI-RAW] FAULT[DROP_ALL_DATA]: dropped outgoing DATA seq=3
+[14:27:38] [CLI-TX] [TIMEOUT] seq=3 no valid ACK within 0.45s
+[14:27:38] [CLI-TX] [RETRANSMIT] seq=3 len=109B -> 127.0.0.1 [retry 3/3]
+[14:27:38] [CLI-RAW] FAULT[DROP_ALL_DATA]: dropped outgoing DATA seq=3
+[14:27:38] [CLI-TX] [TIMEOUT] seq=3 no valid ACK within 0.45s
+[14:27:38] [CLI-TX] [SEND_FAILED] Delivery failed for seq=3 after 3 retries (4 attempts)
+[14:27:38] [CLI-APP] Expected send failure reported: RETRY_EXHAUSTED - Delivery failed for seq=3 after 3 retries (4 attempts)
+[14:27:38] [PASS] Scenario 4B PASSED: Persistent loss exhausted retries and reported failure.
+[14:27:38] [SCENARIO] === Scenario 5: Malformed Application JSON (Server Sends ERROR & Stays Up) ===
+[14:27:38] [SRV-RAW] Raw IPv4 carrier bound to 127.0.0.1 (AF_INET, SOCK_RAW, proto=253, IP_HDRINCL=0)
+[14:27:38] [CLI-RAW] Raw IPv4 carrier bound to 127.0.0.1 (AF_INET, SOCK_RAW, proto=253, IP_HDRINCL=0)
+[14:27:38] [SRV-TX] [TRANSPORT_START] local_id=100 peer_ip=None peer_id=None session=None timeout=0.45s max_retries=3
+[14:27:38] [CLI-TX] [TRANSPORT_START] local_id=200 peer_ip=127.0.0.1 peer_id=100 session=4105 timeout=0.45s max_retries=3
+[14:27:38] [CLI-TX] [SEND_DATA] seq=1 len=76B -> 127.0.0.1 (dst=100, sess=4105) [attempt 1/4]
+[14:27:38] [CLI-RAW] IPv4 Evidence: ver=4 ihl=5 (20B) proto=253 ttl=128 total_len=120 127.0.0.1 -> 127.0.0.1 | seg_len=100B
+  IPv4 Header (20B) : 45 00 00 78 b9 ed 00 00 80 fd 81 99 7f 00 00 01 7f 00 00 01
+  Segment @+20 (first 32B): 01 01 00 c8 00 64 00 4c 00 00 10 09 00 00 00 01 00 00 00 00 05 38 59 d3 7b 22 70 72 6f 74 6f 22
+[14:27:38] [SRV-RAW] IPv4 Evidence: ver=4 ihl=5 (20B) proto=253 ttl=128 total_len=120 127.0.0.1 -> 127.0.0.1 | seg_len=100B
+  IPv4 Header (20B) : 45 00 00 78 b9 ed 00 00 80 fd 81 99 7f 00 00 01 7f 00 00 01
+  Segment @+20 (first 32B): 01 01 00 c8 00 64 00 4c 00 00 10 09 00 00 00 01 00 00 00 00 05 38 59 d3 7b 22 70 72 6f 74 6f 22
+[14:27:38] [SRV-TX] [SESSION_ATTACH] peer=127.0.0.1 peer_id=200 session=4105 (first seq=1)
+[14:27:38] [SRV-TX] [RECV_DATA] seq=1 len=76B -> accepted & delivered, sending ACK=1
+[14:27:38] [SRV-APP] RECV HELLO from Client (state=HANDSHAKE)
+[14:27:38] [SRV-TX] [SEND_DATA] seq=1 len=76B -> 127.0.0.1 (dst=200, sess=4105) [attempt 1/4]
+[14:27:38] [CLI-TX] [RECV_ACK] ack=1 matched -> send complete
+[14:27:38] [CLI-APP] SENT HELLO (seq=1, state=HANDSHAKE)
+[14:27:38] [CLI-TX] [RECV_DATA] seq=1 len=76B -> accepted & delivered, sending ACK=1
+[14:27:38] [CLI-APP] RECV HELLO from Server (state=ACTIVE)
+[14:27:38] [CLI-TX] [SEND_DATA] seq=2 len=29B -> 127.0.0.1 (dst=100, sess=4105) [attempt 1/4]
+[14:27:38] [SRV-TX] [RECV_ACK] ack=1 matched -> send complete
+[14:27:38] [SRV-APP] SENT HELLO (seq=1, state=ACTIVE)
+[14:27:38] [SRV-TX] [RECV_DATA] seq=2 len=29B -> accepted & delivered, sending ACK=2
+[14:27:38] [SRV-APP] Malformed app payload (INVALID_JSON): Malformed JSON payload: Expecting value
+[14:27:38] [SRV-TX] [SEND_DATA] seq=2 len=123B -> 127.0.0.1 (dst=200, sess=4105) [attempt 1/4]
+[14:27:38] [CLI-TX] [RECV_ACK] ack=2 matched -> send complete
+[14:27:38] [CLI-TX] [RECV_DATA] seq=2 len=123B -> accepted & delivered, sending ACK=2
+[14:27:38] [CLI-APP] RECV ERROR [INVALID_JSON]: Malformed JSON payload: Expecting value
+[14:27:38] [CLI-TX] [SEND_DATA] seq=3 len=104B -> 127.0.0.1 (dst=100, sess=4105) [attempt 1/4]
+[14:27:38] [SRV-TX] [RECV_ACK] ack=2 matched -> send complete
+[14:27:38] [SRV-APP] SENT ERROR [INVALID_JSON] (seq=2)
+[14:27:38] [SRV-TX] [RECV_DATA] seq=3 len=104B -> accepted & delivered, sending ACK=3
+[14:27:38] [SRV-APP] DISPLAY CHAT #1 | Client: Server still alive after bad JSON!
+[14:27:38] [CLI-TX] [RECV_ACK] ack=3 matched -> send complete
+[14:27:38] [CLI-APP] SENT CHAT #1 (seq=3): Server still alive after bad JSON!
+[14:27:38] [CLI-TX] [SEND_DATA] seq=4 len=76B -> 127.0.0.1 (dst=100, sess=4105) [attempt 1/4]
+[14:27:38] [SRV-TX] [RECV_DATA] seq=4 len=76B -> accepted & delivered, sending ACK=4
+[14:27:38] [SRV-APP] RECV BYE from Client (done error-check) -> CLOSED
+[14:27:38] [CLI-TX] [RECV_ACK] ack=4 matched -> send complete
+[14:27:38] [CLI-APP] SENT BYE (seq=4, reason=done error-check)
+[14:27:38] [PASS] Scenario 5 PASSED: Server returned ERROR(INVALID_JSON) and kept running.
+[14:27:39] [SUMMARY] ====================================================================
+[14:27:39] [SUMMARY] ALL 5 SCENARIOS PASSED (Normal, Drop DATA, Drop ACK, Corrupt+Exhaust, Bad JSON)
+[14:27:39] [SUMMARY] Saved full text log : logs/test_scenarios.log
+[14:27:39] [SUMMARY] Saved IPv4 pcap     : logs/test_scenarios.pcap (50 raw IPv4 proto-253 packets)
+[14:27:39] [SUMMARY] ====================================================================
